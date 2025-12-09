@@ -1,0 +1,103 @@
+.container {
+    padding: 0.75rem 1rem;
+}
+
+.searchWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 3rem;
+}
+
+.inputGroup {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 1rem;
+    background-color: white;
+    color: var(--color-text-muted-light);
+}
+
+:global(.dark) .iconWrapper {
+    background-color: #1e293b;
+    /* slate-800 */
+    color: var(--color-text-muted-dark);
+}
+
+.input {
+    flex: 1;
+    border: none;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    color: var(--color-text-light);
+    background-color: white;
+    outline: none;
+}
+
+:global(.dark) .input {
+    background-color: #1e293b;
+    /* slate-800 */
+    color: var(--color-text-dark);
+}
+
+.input::placeholder {
+    color: var(--color-text-muted-light);
+}
+
+:global(.dark) .input::placeholder {
+    color: var(--color-text-muted-dark);
+}
+
+.input:focus {
+    box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.filterButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-lg);
+    background-color: white;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+:global(.dark) .filterButton {
+    background-color: #1e293b;
+    /* slate-800 */
+    color: var(--color-text-dark);
+}
+
+.filterButton:hover {
+    background-color: #f3f4f6;
+    /* gray-100 */
+}
+
+:global(.dark) .filterButton:hover {
+    background-color: #334155;
+    /* slate-700 */
+}

@@ -1,0 +1,42 @@
+:root {
+  --color-primary: #136dec;
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #101822;
+  
+  --color-text-light: #1f2937; /* gray-800 */
+  --color-text-dark: #f3f4f6; /* gray-100 */
+  --color-text-muted-light: #4b5563; /* gray-600 */
+  --color-text-muted-dark: #9ca3af; /* gray-400 */
+  --color-border-light: rgba(229, 231, 235, 0.8); /* gray-200/80 */
+  --color-border-dark: rgba(255, 255, 255, 0.1); /* white/10 */
+
+  --font-display: 'Inter', sans-serif;
+  
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background-color: var(--color-background-light);
+  color: var(--color-text-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: var(--color-background-dark);
+  color: var(--color-text-dark);
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24;
+}

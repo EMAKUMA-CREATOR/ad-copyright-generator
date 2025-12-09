@@ -1,0 +1,151 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+    overflow: hidden;
+}
+
+:global(.dark) .card {
+    background-color: #1e293b;
+    /* slate-800 */
+    border-color: var(--color-border-dark);
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.content {
+    flex-grow: 1;
+    padding: 1.25rem;
+}
+
+.bodyText {
+    color: var(--color-text-light);
+    font-size: 1rem;
+    line-height: 1.625;
+    margin: 0;
+}
+
+:global(.dark) .bodyText {
+    color: var(--color-text-dark);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.25rem 1rem;
+}
+
+.tag {
+    border-radius: var(--radius-full);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Tag colors - mimicking Tailwind classes */
+.tag-blue {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+:global(.dark) .tag-blue {
+    background-color: rgba(30, 58, 138, 0.5);
+    color: #bfdbfe;
+}
+
+.tag-purple {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+}
+
+:global(.dark) .tag-purple {
+    background-color: rgba(88, 28, 135, 0.5);
+    color: #e9d5ff;
+}
+
+.tag-gray {
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+:global(.dark) .tag-gray {
+    background-color: #374151;
+    color: #e5e7eb;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--color-border-light);
+    background-color: #f9fafb;
+    /* gray-50 */
+    padding: 0.75rem 1.25rem;
+}
+
+:global(.dark) .footer {
+    border-color: var(--color-border-dark);
+    background-color: rgba(30, 41, 59, 0.5);
+    /* slate-800/50 */
+}
+
+.metrics {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ctrLabel {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+:global(.dark) .ctrLabel {
+    color: var(--color-text-dark);
+}
+
+.subLabel {
+    font-size: 0.75rem;
+    color: var(--color-text-muted-light);
+}
+
+:global(.dark) .subLabel {
+    color: var(--color-text-muted-dark);
+}
+
+.copyButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    width: 2.25rem;
+    border-radius: var(--radius-lg);
+    background-color: #e5e7eb;
+    /* gray-200 */
+    color: var(--color-text-light);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+:global(.dark) .copyButton {
+    background-color: #334155;
+    /* slate-700 */
+    color: #d1d5db;
+    /* gray-300 */
+}
+
+.copyButton:hover {
+    background-color: var(--color-primary);
+    color: white;
+}

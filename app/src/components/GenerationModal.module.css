@@ -1,0 +1,189 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    background-color: white;
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+:global(.dark) .modal {
+    background-color: #1e293b;
+    border: 1px solid var(--color-border-dark);
+}
+
+.header {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--color-border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+:global(.dark) .header {
+    border-color: var(--color-border-dark);
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--color-text-light);
+}
+
+:global(.dark) .title {
+    color: var(--color-text-dark);
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-muted-light);
+    padding: 0.25rem;
+    border-radius: var(--radius-default);
+}
+
+:global(.dark) .closeButton {
+    color: var(--color-text-muted-dark);
+}
+
+.closeButton:hover {
+    background-color: #f3f4f6;
+}
+
+:global(.dark) .closeButton:hover {
+    background-color: #334155;
+}
+
+.form {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+}
+
+:global(.dark) .label {
+    color: var(--color-text-dark);
+}
+
+.input,
+.textarea,
+.select {
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-light);
+    background-color: white;
+    color: var(--color-text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+:global(.dark) .input,
+:global(.dark) .textarea,
+:global(.dark) .select {
+    background-color: #0f172a;
+    border-color: var(--color-border-dark);
+    color: var(--color-text-dark);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(19, 109, 236, 0.1);
+}
+
+.textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.footer {
+    padding: 1.25rem;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+:global(.dark) .footer {
+    border-color: var(--color-border-dark);
+}
+
+.button {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.cancelButton {
+    background-color: white;
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border-light);
+}
+
+:global(.dark) .cancelButton {
+    background-color: transparent;
+    color: var(--color-text-dark);
+    border-color: var(--color-border-dark);
+}
+
+.cancelButton:hover {
+    background-color: #f9fafb;
+}
+
+:global(.dark) .cancelButton:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.submitButton {
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.submitButton:hover {
+    opacity: 0.9;
+}
+
+.submitButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
