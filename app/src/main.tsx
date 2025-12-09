@@ -2,21 +2,23 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { db as lucidDb } from "firebase-lucid"
+// firebase-lucid removed to fix production error
+// import { db as lucidDb } from "firebase-lucid"
 // import Product from './models/Product.ts'
 import { db as firestoreDb } from "./services/firebase"
 import { collection, addDoc } from "firebase/firestore"
-import Order from './models/Order.ts'
-import User from './models/User.ts'
+// import Order from './models/Order.ts'
+// import User from './models/User.ts'
 
-lucidDb.initialize({
-  apiKey: "AIzaSyCZJk7nXdjLtuDAuqg5y8MpUrbeh9tVo",
-  authDomain: "coursetest-3b114.firebaseapp.com",
-  projectId: "coursetest-3b114",
-  storageBucket: "coursetest-3b114.firebasestorage.app",
-  messagingSenderId: "748407099144",
-  appId: "1:748407099144:web:a187608a5987df0d6126bd",
-})
+// lucidDb.initialize removed to fix production error
+// lucidDb.initialize({
+//   apiKey: "AIzaSyCZJk7nXdjLtuDAuqg5y8MpUrbeh9tVo",
+//   authDomain: "coursetest-3b114.firebaseapp.com",
+//   projectId: "coursetest-3b114",
+//   storageBucket: "coursetest-3b114.firebasestorage.app",
+//   messagingSenderId: "748407099144",
+//   appId: "1:748407099144:web:a187608a5987df0d6126bd",
+// })
 
 // Test firebase-lucid
 // console.log(
@@ -58,25 +60,32 @@ lucidDb.initialize({
 //   name: "Jac",
 // })
 
-// const products = await Product.query().get()
-// const user = auth.user()
-// await Order.create({
-//   buyer_id: user!.id,
-//   product_ids: products.map((p) => p.id!),
-// })
+console.log("App starting...")
+  ; (async () => {
+    try {
+      // const products = await Product.query().get()
+      // const user = auth.user()
+      // await Order.create({
+      //   buyer_id: user!.id,
+      //   product_ids: products.map((p) => p.id!),
+      // })
 
-// Test standard SDK
-try {
-  const docRef = await addDoc(collection(firestoreDb, "test_collection"), {
-    test: "data",
-    timestamp: new Date()
-  });
-  console.log("Standard SDK - Document written with ID: ", docRef.id);
-} catch (e) {
-  console.error("Standard SDK - Error adding document: ", e);
-}
-console.log(await User.query().preload("orders").get())
-console.log(await Order.query().preload("buyer").get())
+      // Test standard SDK
+      try {
+        const docRef = await addDoc(collection(firestoreDb, "test_collection"), {
+          test: "data",
+          timestamp: new Date()
+        });
+        console.log("Standard SDK - Document written with ID: ", docRef.id);
+      } catch (e) {
+        console.error("Standard SDK - Error adding document: ", e);
+      }
+      // console.log(await User.query().preload("orders").get())
+      // console.log(await Order.query().preload("buyer").get())
+    } catch (err) {
+      console.error("Async initialization failed:", err);
+    }
+  })()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

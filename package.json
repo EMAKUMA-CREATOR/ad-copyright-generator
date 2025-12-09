@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "firebase": "^12.6.0",
-    "firebase-lucid": "^0.1.1"
+    "firebase": "^12.6.0"
   }
 }
